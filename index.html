@@ -269,13 +269,6 @@
   .fcard .ff{margin-top:11px;padding-top:9px;border-top:1px solid var(--line-2);
     font-size:9.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:7px}
   .fcard .ff em{font-style:normal;color:var(--green-deep);font-weight:800}
-  .note{position:absolute;left:1126px;top:800px;width:290px;z-index:7;opacity:0;pointer-events:none;
-    background:var(--paper-2);border:1px dashed rgba(0,210,106,.55);border-radius:16px;padding:13px 15px}
-  .note .nk{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:800;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--green-deep)}
-  .note .nk i{width:5px;height:5px;border-radius:50%;background:var(--green);flex:none}
-  .note .nt{margin-top:8px;font-size:12.5px;line-height:1.45;font-weight:600;color:var(--ink-2)}
-
 
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -325,10 +318,6 @@
       <div class="ff" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--line-2);font-size:9.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:7px">Generada en el checkout · <em style="font-style:normal;color:var(--green-deep);font-weight:800">datos listos para copiar</em></div>
     </div>
 
-    <div class="note" id="note">
-      <div class="nk"><i></i> Oportunidad UX</div>
-      <div class="nt">Llevar esta experiencia hasta el carrito para solicitar el monto en el momento de mayor intención de compra.</div>
-    </div>
 
 
   </div>
@@ -609,15 +598,14 @@
   function s5ChainStop(){ clearTimeout(chain); vidStop('walletVid'); }
 
   /* ---------------- hover logic ---------------- */
-  const fcard=document.getElementById('fcard'), note=document.getElementById('note');
+  const fcard=document.getElementById('fcard');
   let pinned=null;
   function activate(c){
     c.el.classList.add('on');
     if(c.n===1){
-      gsap.killTweensOf([fcard,note]);
+      gsap.killTweensOf(fcard);
       gsap.fromTo(fcard,{opacity:0,x:-14,y:8,scale:.96},{opacity:1,x:0,y:0,scale:1,duration:.6,delay:.3,ease:'power3.out'});
-      gsap.fromTo(note,{opacity:0,x:-14,y:10},{opacity:1,x:0,y:0,duration:.6,delay:.55,ease:'power3.out'});
-    } else gsap.to([fcard,note],{opacity:0,duration:.25});
+    } else gsap.to(fcard,{opacity:0,duration:.25});
     gsap.to(c.el,{scale:1.025,duration:.45,ease:'power3.out',boxShadow:'0 2px 6px rgba(11,13,14,.05), 0 28px 64px rgba(11,13,14,.13)'});
     gsap.to(c.halo,{opacity:1,duration:.4});
     gsap.to(c.ico,{scale:1.1,duration:.4});
@@ -628,7 +616,7 @@
     show(c.m.k);
   }
   function reset(){
-    gsap.to([fcard,note],{opacity:0,duration:.3});
+    gsap.to(fcard,{opacity:0,duration:.3});
     cards.forEach((o,i)=>{
       o.el.classList.remove('on');
       gsap.to(o.el,{scale:1,rotationX:0,rotationY:0,opacity:1,duration:.5,ease:'power3.out',

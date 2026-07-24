@@ -55,7 +55,7 @@
   .meta .m-v{margin-top:9px;font-size:15.5px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:9px}
   .meta .m-v span{width:6px;height:6px;border-radius:50%;background:var(--green)}
 
-  .footer-note{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:9;
+  .footer-note{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);z-index:9;
     display:flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;
     background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-rest)}
   .footer-note .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
@@ -70,13 +70,13 @@
   #links circle.pulse{fill:var(--green)}
 
   /* phone */
-  .phone-wrap{position:absolute;left:50%;top:316px;transform:translateX(-50%);z-index:5}
+  .phone-wrap{position:absolute;left:50%;top:234px;transform:translateX(-50%);z-index:5}
   .phone-glow{position:absolute;left:50%;top:50%;width:840px;height:900px;transform:translate(-50%,-50%);pointer-events:none;
     background:radial-gradient(ellipse at center, rgba(0,210,106,.16) 0%, rgba(0,210,106,.05) 38%, rgba(0,210,106,0) 68%)}
-  .phone{position:relative;width:322px;height:648px;border-radius:54px;padding:11px;
+  .phone{position:relative;width:344px;height:692px;border-radius:58px;padding:12px;
     background:linear-gradient(160deg,#22262A 0%,#0B0D0E 46%,#1A1E22 100%);
     box-shadow:0 2px 6px rgba(11,13,14,.10), 0 48px 100px rgba(11,13,14,.26)}
-  .screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#FBFCFC}
+  .screen{position:relative;width:100%;height:100%;border-radius:47px;overflow:hidden;background:#FBFCFC}
   .island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:100px;height:28px;border-radius:16px;background:#0B0D0E;z-index:30}
   .statusbar{position:absolute;top:16px;left:0;right:0;padding:0 26px;display:flex;justify-content:space-between;z-index:20;
     font-size:10px;font-weight:800;color:var(--ink);letter-spacing:.02em}
@@ -405,8 +405,8 @@
     {k:'s8',i:'star',g:'Crecer',t:'Beneficios por formar parte de Nelo',
      s:'El uso de Nelo desbloquea beneficios como <b>aumentos de línea de crédito</b>, recompensas, programa de referidos, niveles VIP, atención prioritaria y acceso a tiendas exclusivas.'},
 
-    {k:'s7',i:'bolt',g:'Pagar',t:'Servicios y recargas desde Nelo',
-     s:'Nelo permite pagar servicios como <b>luz, agua, internet, telefonía y streaming</b>, además de realizar recargas telefónicas utilizando la línea de crédito. Dependiendo del monto, los pagos pueden distribuirse en hasta 8 quincenas.'}
+    {k:'s7',i:'bolt',g:'Pagar',t:'Servicios y recargas también en quincenas',
+     s:'Desde Nelo es posible pagar <b>luz, agua, internet, telefonía y streaming</b> y hacer recargas telefónicas de cualquier compañía, mismos que se pueden pagar en el número de quincenas que la persona usuaria elija.'}
   ];
 
   /* build screens */
@@ -450,9 +450,9 @@
   });
 
   /* links */
-  const PX_L=800,PX_R=1120;
-  const PY_L=[380,520,665,810];
-  const PY_R=[400,570,740,910];
+  const PX_L=789,PX_R=1131;
+  const PY_L=[320,460,605,750];
+  const PY_R=[340,510,680,850];
   const paths=[],nCard=[],nPhone=[],halos=[];
   const mk=(t,a)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
   function buildLinks(){

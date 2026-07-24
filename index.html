@@ -55,6 +55,12 @@
   .meta .m-v{margin-top:9px;font-size:15.5px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:9px}
   .meta .m-v span{width:6px;height:6px;border-radius:50%;background:var(--green)}
 
+  .footer-note{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:9;
+    display:flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-rest)}
+  .footer-note .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
+  .footer-note span{font-size:19px;font-weight:700;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+
   /* links */
   #links{position:absolute;inset:0;z-index:2;pointer-events:none}
   #links path.link{fill:none;stroke:#DDE2E6;stroke-width:1.3;stroke-linecap:round}
@@ -312,7 +318,7 @@
       <div class="ff" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--line-2);font-size:9.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:7px">Generada en el checkout · <em style="font-style:normal;color:var(--green-deep);font-weight:800">datos listos para copiar</em></div>
     </div>
 
-
+    <div class="footer-note"><span class="dot"></span><span>Nelo no cuenta con integración tecnológica</span></div>
 
   </div>
 </div>
@@ -387,8 +393,8 @@
          ['Física','Para pagos mediante terminal'],
          ['Tienda Nelo','Exclusiva para compras dentro del marketplace Nelo']]},
 
-    {k:'s5',i:'plan',g:'Financiar',t:'Compras pagadas en quincenas',
-     s:'Las compras pueden <b>financiarse y pagarse en quincenas</b>, con opciones que dependen del monto de la operación.'},
+    {k:'s5',i:'plan',g:'Financiar',t:'Compras a pagos quincenales',
+     s:'Las compras pueden <b>pagarse en quincenas</b>. El pago y el plazo dependen del monto de la compra.'},
 
     {k:'s4',i:'cash',g:'Financiar',t:'Crédito en efectivo disponible cuando se necesite',
      s:'El crédito en efectivo puede recibirse mediante <b>transferencia SPEI a una CLABE interbancaria</b>, con opciones de pago de hasta 8 quincenas.'},

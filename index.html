@@ -61,6 +61,75 @@
   .footer-note .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);flex:none}
   .footer-note span{font-size:19px;font-weight:700;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
 
+  /* ============ Ver experiencias: botón + overlay (independiente de las 8 tarjetas) ============ */
+  .xp-trigger{position:absolute;right:80px;bottom:26px;z-index:12;
+    display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;border:none;cursor:pointer;
+    background:var(--ink);color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:.01em;
+    box-shadow:0 2px 6px rgba(11,13,14,.10), 0 18px 38px rgba(11,13,14,.22);transition:transform .25s ease, box-shadow .25s ease}
+  .xp-trigger:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(11,13,14,.12), 0 22px 46px rgba(11,13,14,.28)}
+  .xp-trigger svg{width:15px;height:15px;stroke:var(--green);stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  .xp-overlay{position:absolute;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+    --xp-bg-a:#0A3327;--xp-bg-b:#0F4A38;--xp-bg-c:#0C3D2E;--xp-lime:#CBFF6E;--xp-lime-soft:rgba(203,255,110,.14);
+    --xp-btn-a:#3CCB69;--xp-btn-b:#28A852;--xp-card:rgba(255,255,255,.06);--xp-card-line:rgba(255,255,255,.1);
+    --xp-card-on:rgba(255,255,255,.1);--xp-ink-dim:rgba(255,255,255,.66);--xp-ink-faint:rgba(255,255,255,.44);
+    background:radial-gradient(120% 90% at 15% -5%, var(--xp-bg-b) 0%, var(--xp-bg-c) 45%, var(--xp-bg-a) 100%);
+    opacity:0;font-family:'Manrope',sans-serif}
+  .xp-overlay.on{display:flex}
+  .xp-overlay::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(circle at 90% 8%, rgba(255,255,255,.05), transparent 40%),
+      radial-gradient(circle at 5% 30%, rgba(255,255,255,.035), transparent 35%)}
+
+  .xp-back{position:absolute;top:44px;left:60px;z-index:5;display:inline-flex;align-items:center;gap:9px;
+    padding:11px 20px 11px 16px;border-radius:999px;cursor:pointer;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+    color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:.01em;
+    transition:background .2s ease, transform .2s ease}
+  .xp-back:hover{background:rgba(255,255,255,.14);transform:translateX(-2px)}
+  .xp-back svg{width:16px;height:16px;stroke:#fff;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  .xp-content{position:relative;width:100%;max-width:460px;padding:0 24px}
+
+  .xp-scr{display:flex;flex-direction:column;opacity:0;transform:translateY(10px);transition:opacity .4s ease, transform .4s ease}
+  .xp-scr.on{opacity:1;transform:translateY(0)}
+  .xp-h1{font-size:30px;font-weight:800;color:#fff;text-align:center;letter-spacing:-.015em;margin-bottom:10px}
+  .xp-scr.has-back .xp-h1{margin-top:0}
+  .xp-eyebrow{font-size:14.5px;font-weight:800;color:var(--xp-lime);margin-bottom:12px}
+  .xp-opts{display:flex;flex-direction:column;gap:12px}
+  .xp-opt{background:var(--xp-card);border:1.5px solid transparent;border-radius:22px;
+    padding:16px 18px;font-size:14.5px;font-weight:600;line-height:1.4;color:var(--xp-ink-dim);
+    cursor:pointer;transition:border-color .2s ease, background .2s ease, box-shadow .2s ease}
+  .xp-opt b{color:#fff;font-weight:800}
+  .xp-opt.selected{border-color:var(--xp-lime);background:var(--xp-card-on);color:#fff;box-shadow:0 0 0 3px var(--xp-lime-soft)}
+  .xp-opt:hover{background:var(--xp-card-on)}
+  .xp-spacer{flex:1}
+  .xp-btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:26px;
+    font-size:15px;font-weight:800;letter-spacing:.01em;cursor:pointer;border:none;width:100%;font-family:inherit}
+  .xp-btn.primary{background:linear-gradient(180deg,var(--xp-btn-a),var(--xp-btn-b));color:#fff;
+    box-shadow:0 10px 24px rgba(40,168,82,.35)}
+  .xp-btn.ghost{margin-top:10px;background:transparent;color:var(--xp-lime);border:1.5px solid rgba(203,255,110,.35)}
+  .xp-btn:active{transform:translateY(1px)}
+  .xp-foot-note{margin-top:16px;text-align:center;font-size:11.5px;font-weight:700;font-style:italic;color:var(--xp-lime);opacity:.85}
+  .xp-exp-sub{font-size:14px;font-weight:600;color:var(--xp-ink-faint);text-align:center;margin-bottom:30px}
+  .xp-exp-card{background:var(--xp-card);border:1.5px solid var(--xp-card-line);border-radius:24px;
+    padding:20px;display:flex;align-items:center;gap:14px;cursor:pointer;
+    transition:border-color .2s ease, background .2s ease, transform .15s ease;margin-bottom:14px}
+  .xp-exp-card:hover{background:var(--xp-card-on);border-color:rgba(255,255,255,.18)}
+  .xp-exp-card:active{transform:scale(.985)}
+  .xp-exp-card.disabled{cursor:not-allowed;opacity:.55}
+  .xp-exp-card.disabled:hover{background:var(--xp-card);border-color:var(--xp-card-line)}
+  .xp-exp-ic{width:44px;height:44px;flex:none;border-radius:14px;background:rgba(255,255,255,.08);
+    display:flex;align-items:center;justify-content:center}
+  .xp-exp-ic svg{width:21px;height:21px;stroke:var(--xp-lime);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .xp-exp-body{flex:1}
+  .xp-exp-title{font-size:15px;font-weight:800;color:#fff}
+  .xp-exp-desc{font-size:11.5px;font-weight:600;color:var(--xp-ink-faint);margin-top:3px;line-height:1.4}
+  .xp-exp-tag{margin-top:7px;display:inline-block;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 8px;border-radius:6px}
+  .xp-exp-tag.ready{background:rgba(203,255,110,.14);color:var(--xp-lime);border:1px solid rgba(203,255,110,.3)}
+  .xp-exp-tag.soon{background:rgba(255,255,255,.07);color:var(--xp-ink-faint);border:1px solid rgba(255,255,255,.1)}
+  .xp-exp-arrow{width:16px;height:16px;flex:none;stroke:var(--xp-ink-faint);stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
   /* links */
   #links{position:absolute;inset:0;z-index:2;pointer-events:none}
   #links path.link{fill:none;stroke:#DDE2E6;stroke-width:1.3;stroke-linecap:round}
@@ -319,6 +388,57 @@
     </div>
 
     <div class="footer-note"><span class="dot"></span><span>Nelo no cuenta con integración tecnológica</span></div>
+
+    <!-- ============ Ver experiencias: botón independiente ============ -->
+    <button class="xp-trigger" id="xpTrigger" type="button">
+      <span>Ver experiencias</span>
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+
+    <div class="xp-overlay" id="xpOverlay">
+      <button class="xp-back" id="xpBack" type="button">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+        <span>Volver</span>
+      </button>
+
+      <div class="xp-content">
+
+        <!-- Pantalla: Experiencias -->
+        <div class="xp-scr has-back on" id="xpS2">
+          <div class="xp-h1">Selecciona un escenario</div>
+          <div class="xp-exp-sub">Elige la experiencia que quieres explorar</div>
+
+          <!-- Escenario 1: con préstamo activo -->
+          <div class="xp-exp-card" id="xpCardConPrestamo">
+            <div class="xp-exp-ic">
+              <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.4"/></svg>
+            </div>
+            <div class="xp-exp-body">
+              <div class="xp-exp-title">Con préstamo activo</div>
+              <div class="xp-exp-desc">Explora el flujo con una línea de préstamo ya activa.</div>
+              <span class="xp-exp-tag ready">Disponible</span>
+            </div>
+            <svg class="xp-exp-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+
+          <!-- Escenario 2: sin préstamo (sin funcionalidad aún) -->
+          <div class="xp-exp-card disabled" id="xpCardSinPrestamo">
+            <div class="xp-exp-ic">
+              <svg viewBox="0 0 24 24"><path d="M4 9l1.4-4h13.2L20 9"/><path d="M4 9h16v10H4z"/></svg>
+            </div>
+            <div class="xp-exp-body">
+              <div class="xp-exp-title">Sin préstamo</div>
+              <div class="xp-exp-desc">Flujo para usuarios sin línea de préstamo activa.</div>
+              <span class="xp-exp-tag soon">Próximamente</span>
+            </div>
+            <svg class="xp-exp-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+          </div>
+
+          <div class="xp-foot-note">*Pantalla con fines de prototipado</div>
+        </div>
+
+      </div>
+    </div>
 
   </div>
 </div>
@@ -662,6 +782,38 @@
     });
   });
   stage.addEventListener('click',e=>{ if(e.target.closest('.card'))return; if(pinned){collapse(pinned);pinned=null;reset();} });
+
+  /* ============ Ver experiencias: overlay independiente de las tarjetas ============ */
+  (function(){
+    const trigger=document.getElementById('xpTrigger');
+    const overlay=document.getElementById('xpOverlay');
+    const s2=document.getElementById('xpS2');
+
+    function openOverlay(){
+      overlay.classList.add('on');
+      gsap.fromTo(overlay,{opacity:0},{opacity:1,duration:.3,ease:'power2.out'});
+    }
+    function closeOverlay(){
+      gsap.to(overlay,{opacity:0,duration:.25,ease:'power2.in',onComplete(){overlay.classList.remove('on');}});
+    }
+    trigger.addEventListener('click',openOverlay);
+    overlay.addEventListener('click',e=>{ if(e.target===overlay) closeOverlay(); });
+    document.getElementById('xpBack').addEventListener('click',closeOverlay);
+
+    // Escenario 1: con préstamo activo -> liga real
+    const XP_URL_CON_PRESTAMO="https://bdp-react-git-preview-conceptu-438d56-hectors-projects-d96213a9.vercel.app/shopin";
+    document.getElementById('xpCardConPrestamo').addEventListener('click',()=>{
+      window.open(XP_URL_CON_PRESTAMO,'_blank');
+    });
+
+    // Escenario 2: sin préstamo -> aún sin liga.
+    // Cuando la tengan, reemplaza este valor y quita la clase "disabled" de #xpCardSinPrestamo.
+    const XP_URL_SIN_PRESTAMO="";
+    document.getElementById('xpCardSinPrestamo').addEventListener('click',()=>{
+      if(!XP_URL_SIN_PRESTAMO) return;
+      window.open(XP_URL_SIN_PRESTAMO,'_blank');
+    });
+  })();
 
   /* keyboard: 1–8 y Esc, útil al presentar */
   window.addEventListener('keydown',e=>{
